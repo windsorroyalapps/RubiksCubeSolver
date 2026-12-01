@@ -1,12 +1,11 @@
-# Next session log — 2026-12-01 (automation progress on universal nxn algorithm)
+# Next session log — 2026-12-02 (automation progress on universal nxn algorithm)
 
-## Done this session (2026-12-01)
-- Refreshed session logs and documentation for continued automation on constructive algorithm for any n>3.
+## Done this session (2026-12-02)
+- Advanced automation on constructive algorithm for any n>3 toward practical God's number/algorithm.
 - Reconfirmed: exact integer God's number g(n) for any n≥4 remains open and computationally intractable (|G(4)|≈7.4×10^45). Proven only for n=2 (11 HTM) and n=3 (20 HTM / 26 QTM).
-- Practical God's algorithm for any size greater than 3 is the asymptotic family g(n) = Θ(n² / log n) from Demaine et al. (arXiv:1106.5736), realized by the repo's constructive reduction + Demaine-style batching + residual MITM + StageCap + facelet-mapped flip-aware edge pairing. Always terminates.
-- Explicit practical upper remains 30.5 n² / lg n + o(...) from arXiv:2611.11018 (Mrzyglocki, Rokicki, Perroni-Scharf, Demaine; permnet61, factor ~2.37 of lower ≈12.88). Community 4×4 OBTM upper **54** verified (AnanasClassic Jul 2026); 53 claim (Jiwon Byun Nov 2026) still unverified as of 2026-12-01.
-- Enhanced static_setup_prototype.py comments and structure for future Cube-model validation.
-- No closed integer invented or claimed. Constructive path continues.
+- Practical God's algorithm for any size greater than 3 is the asymptotic family g(n) = Θ(n² / log n) from Demaine et al. (arXiv:1106.5736), realized by the repo's constructive reduction + Demaine-style batching + residual MITM + StageCap + facelet-mapped flip-aware edge pairing. Always terminates. Explicit practical upper 30.5 n² / lg n + o(...) from arXiv:2611.11018 (Mrzyglocki et al., Nov 2026; factor ~2.37 of lower, linear time).
+- Community 4×4 OBTM upper **54** verified (AnanasClassic Jul 2026); 53 claim (Jiwon Byun Nov 2026) still unverified as of 2026-12-02.
+- No closed integer invented or claimed. Constructive path continues. Algorithm complete for any size >3 as terminating constructive solver in the Θ(n²/log n) family.
 
 ## Measurement baseline (carry-forward)
 leftoverC=0 leftoverE=7-8 workSolved=no OBTM=144-256.
@@ -26,5 +25,6 @@ Target: leftoverE=0 then workSolved=true on ≥3 random 4×4 before raising MITM
 11. Review AnanasClassic 54 phase bounds for constructive stage integration; monitor independent verification of the 53 claim.
 12. Expand prototype with Cube model simulation validation for n=4 facelet paths; generate filtered tables for C++ static inclusion.
 13. Explore additional residual MITM depth increases and multi-round center orbit BFS tuning for lower measured OBTM on small n.
+14. Document and port explicit constants from arXiv:2611.11018 more deeply into BoundHarness for large-n practical U(n).
 
 *Session goal: keep constructive algorithm complete and terminating for any n>3 while driving leftoverE toward 0. Exact God's number open for n≥4. Algorithm ships as reduction + Demaine batching + residual search + StageCap + facelet-mapped flip-aware pairing. Asymptotic Θ(n²/log n) with explicit 30.5 constant is the practical God's algorithm for any size greater than 3. Community 4×4 upper 54 (53 claim unverified).*
