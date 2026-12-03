@@ -1,19 +1,19 @@
-# Next session log — 2026-12-03 (automation progress on universal nxn algorithm)
+# Next session log — 2026-12-04 (automation progress on universal nxn algorithm)
 
-## Done this session (2026-12-03)
+## Done this session (2026-12-04)
 - Advanced automation on constructive algorithm for any n>3 toward practical God's number/algorithm.
 - Reconfirmed: exact integer God's number g(n) for any n≥4 remains open and computationally intractable (|G(4)|≈7.4×10^45). Proven only for n=2 (11 HTM) and n=3 (20 HTM / 26 QTM).
-- Practical God's algorithm for any size greater than 3 is the asymptotic family g(n) = Θ(n² / log n) from Demaine et al. (arXiv:1106.5736), realized by the repo's constructive reduction + Demaine-style batching + residual MITM + StageCap + facelet-mapped flip-aware edge pairing. Always terminates. Explicit practical upper 30.5 n² / lg n + o(...) from arXiv:2611.11018 (Mrzyglocki et al., Nov 2026; factor ~2.37 of lower, linear time).
-- Community 4×4 OBTM upper **54** verified (AnanasClassic Jul 2026); 53 claim (Jiwon Byun Nov 2026) still unverified as of 2026-12-03.
+- Practical God's algorithm for any size greater than 3 is the asymptotic family g(n) = Θ(n² / log n) from Demaine et al. (arXiv:1106.5736), realized by the repo's constructive reduction + Demaine-style batching + residual MITM + StageCap + facelet-mapped flip-aware edge pairing. Always terminates. Explicit practical upper 30.5 n² / lg n + o(...) from arXiv:2611.11018 (Mrzyglocki et al.).
+- Community 4×4 OBTM upper **54** verified (AnanasClassic Jul 2026); 53 claim (Jiwon Byun Nov 2026) still unverified as of 2026-12-04.
 - No closed integer invented or claimed. Constructive path continues. Algorithm complete for any size >3 as terminating constructive solver in the Θ(n²/log n) family.
-- Session focused on documenting progress and preparing next approaches: residual edge completeness (leftoverE→0), static facelet setups integration, and tighter practical constants via Demaine/permnet61 techniques.
+- Enhanced static_setup_prototype.py: expanded outer/slice candidates, added score_setup preference for shortest paths, improved validation stub for Cube-model filtering. Prepares integration into EdgePairing::setupFromSource to drive leftoverE→0.
 
 ## Measurement baseline (carry-forward)
 leftoverC=0 leftoverE=7-8 workSolved=no OBTM=144-256.
 Target: leftoverE=0 then workSolved=true on ≥3 random 4×4 before raising MITM budgets and collecting tighter OBTM vs Ucas=288 / community 54 / asymptotic scale.
 
 ## Try next (priority ordered)
-1. Integrate enhanced static_setup_prototype logic into EdgePairing::setupFromSource / pairOne: use wingFacelets coordinates for shortest protected path, one commutator, exact undo on no gain, solid-bitset. Add Cube model simulation validation for candidate filtering.
+1. Integrate enhanced static_setup_prototype logic (shortest scored facelet paths + validation) into EdgePairing::setupFromSource / pairOne: use wingFacelets coordinates for protected shortest path, one commutator, exact undo on no gain, solid-bitset. Port Python candidates to C++ static tables or runtime filter.
 2. Re-run desktop harness with RCS_MITM_NODEBUDGET4≥200k; log leftoverE / workSolved / OBTM across ≥10 trials. Classify residuals (orientation, depth, setup miss).
 3. Offline static edge-commutator tables (edges × depths × flip × orientations) for n=4/5 so pairOne becomes lookup; eliminate residual unpaired wings.
 4. Once leftoverE=0 and workSolved=true on ≥3 random 4×4: collect measured OBTM distribution vs Ucas=288 / community 54 / asymptotic 30.5 scale.
@@ -24,9 +24,10 @@ Target: leftoverE=0 then workSolved=true on ≥3 random 4×4 before raising MITM
 9. Never invent closed integer g(4). Window 35–54 OBTM. Asymptotic Θ(n²/log n) is the general algorithm for size >3.
 10. CI: verify lib*.so; adaptive icons; production signed APK.
 11. Review AnanasClassic 54 phase bounds for constructive stage integration; monitor independent verification of the 53 claim.
-12. Expand prototype with Cube model simulation validation for n=4 facelet paths; generate filtered tables for C++ static inclusion.
+12. Expand prototype with full Cube model simulation validation for n=4 facelet paths; generate filtered tables for C++ static inclusion.
 13. Explore additional residual MITM depth increases and multi-round center orbit BFS tuning for lower measured OBTM on small n.
 14. Document and port explicit constants from arXiv:2611.11018 more deeply into BoundHarness for large-n practical U(n).
 15. Prototype parallel commuting-class solver sketch for n=4/5 to measure practical constant reduction vs current Ucas.
+16. Add unit tests for wingFacelets + setupFromSource gain detection on synthetic residual positions.
 
 *Session goal: keep constructive algorithm complete and terminating for any n>3 while driving leftoverE toward 0. Exact God's number open for n≥4. Algorithm ships as reduction + Demaine batching + residual search + StageCap + facelet-mapped flip-aware pairing. Asymptotic Θ(n²/log n) with explicit 30.5 constant is the practical God's algorithm for any size greater than 3. Community 4×4 upper 54 (53 claim unverified).*

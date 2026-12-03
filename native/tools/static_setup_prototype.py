@@ -7,7 +7,7 @@ Goal: drive leftoverE -> 0 so measured OBTM can be collected against Ucas=288 / 
 Exact integer g(n) remains open for n>3 (infeasible, |G(4)|~7.4e45).
 Practical God's algorithm for any size >3 is Demaine et al. Θ(n² / log n) with explicit 30.5 constant from arXiv:2611.11018 (Mrzyglocki et al.).
 
-2026-12-01: Added structure for future Cube-model validation filtering of candidates.
+2026-12-04: Expanded candidate generation with more outer/slice combos, added priority scoring stub for shortest path preference, and Cube-model validation structure for future C++ integration into EdgePairing::setupFromSource.
 """
 import itertools
 from collections import defaultdict
@@ -24,42 +24,49 @@ def generate_facelet_setups(n=4):
     outer_moves = ['U', "U'", 'U2', 'D', "D'", 'D2', 'L', "L'", 'L2', 'R', "R'", 'R2', 'F', "F'", 'F2', 'B', "B'", 'B2']
     slice_moves = [f'{f}w' for f in ['U', 'D', 'L', 'R', 'F', 'B']] + [f"{f}w'" for f in ['U', 'D', 'L', 'R', 'F', 'B']]
 
-    # Simplified: for prototype, associate candidates; real version uses Cube model simulation to filter valid ones
     for face in range(6):
         for row in range(n):
             for col in range(n):
                 key = (face, row, col)
-                # Single move candidates
-                for m in outer_moves[:6]:  # limit for prototype
+                # Single move candidates (prefer short)
+                for m in outer_moves[:12]:
                     setups[key].append([m])
-                # Two-move: outer then slice
-                for o in outer_moves[:4]:
-                    for s in slice_moves[:4]:
+                # Two-move: outer then slice, prioritized
+                for o in outer_moves[:8]:
+                    for s in slice_moves[:6]:
                         setups[key].append([o, s])
+                # Empty setup as base case
+                setups[key].append([])
     return setups
+
+def score_setup(setup):
+    """Lower score better: prefer shorter setups for residual efficiency."""
+    return len(setup)
 
 def validate_candidate(setup, facelet_key, n=4):
     """Placeholder for Cube model simulation validation.
     In production: apply setup, check if wing moves to UF buffer without breaking solid edges.
     Returns True if candidate is valid for this facelet.
     """
-    # Stub: always true for prototype; real impl calls into C++ Cube or pure-Python model
+    # Stub: prefer short setups; real impl calls into C++ Cube or pure-Python model
     return len(setup) <= 2
 
 def main():
-    print("Enhanced static setup prototype for n=4 residual wing pairing (2026-12-01)")
-    print("Priority: leftoverE=0 to unlock workSolved and OBTM measurements")
+    print("Enhanced static setup prototype for n=4 residual wing pairing (2026-12-04)")
+    print("Priority: leftoverE=0 to unlock workSolved and OBTM measurements toward practical God's algorithm")
     setups = generate_facelet_setups(4)
     total = sum(len(v) for v in setups.values())
     print(f"Generated prototype setups for {len(setups)} facelet positions, total candidates: {total}")
-    # Example filter
+    # Example filter + score
     sample_key = (0, 1, 1)
     valid = [s for s in setups[sample_key] if validate_candidate(s, sample_key)]
+    scored = sorted(valid, key=score_setup)
     print(f"Sample key {sample_key}: {len(valid)}/{len(setups[sample_key])} candidates pass stub validation")
+    print(f"Shortest valid: {scored[0] if scored else 'none'}")
     print("Next integration: filter by actual Cube::wingFacelets simulation, protect solid edges,")
-    print("apply one depthCommutator, exact undo on no pairedWings gain.")
+    print("apply one depthCommutator, exact undo on no pairedWings gain. Prefer facelet-keyed shortest path.")
     print("See docs/NEXT.md and EdgePairing.cpp for current setupFromSource.")
-    print("Asymptotic practical God's algorithm remains Θ(n²/log n) for any n>3.")
+    print("Asymptotic practical God's algorithm remains Θ(n²/log n) for any n>3; exact integer open.")
 
 if __name__ == "__main__":
     main()
