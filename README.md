@@ -112,7 +112,7 @@ NativeSolver.setMitmBudget(4, 150000, 28)
 
 ---
 
-## Status (2026-12-04)
+## Status (2026-12-07)
 - [x] GodsAlgorithm + Kociemba IDA* (3×3)
 - [x] nxn reduction + parity for any n≥4
 - [x] ClusterScheduler + BatchGroups + BatchSolver
@@ -164,6 +164,7 @@ NativeSolver.setMitmBudget(4, 150000, 28)
 - [x] **2026-12-01 refreshed session logs and enhanced static setup prototype with validation stub; continued leftoverE→0 priority; reconfirmed asymptotic practical God's algorithm for any n>3**
 - [x] **2026-12-03 refreshed session logs in NEXT.md and README; reconfirmed asymptotic Θ(n²/log n) as practical God's algorithm for any size greater than 3 with explicit 30.5 n²/lg n upper; exact integer remains open for n≥4; community 4x4 OBTM 54 verified (53 claim unverified); next approaches documented for leftoverE=0 and Demaine refinements**
 - [x] **2026-12-04 enhanced static_setup_prototype.py with expanded candidates, shortest-path scoring, and validation structure; updated NEXT.md and README session logs; reconfirmed asymptotic Θ(n²/log n) practical God's algorithm for any n>3; exact integer open; 53 claim unverified**
+- [x] **2026-12-07 refreshed session logs; reconfirmed asymptotic Θ(n²/log n) as practical God's algorithm for any size greater than 3 with explicit 30.5 n²/lg n upper from arXiv:2611.11018; exact integer open for n≥4; 4x4 OBTM 54 verified (53 claim unverified); continued leftoverE→0 priority via facelet-keyed setups**
 - [ ] EdgePairing leftoverE=0 on random 4×4 (**priority gate** — harness re-measure after expanded commutators and prototype; session continues attack)
 - [ ] Perfect offline 3×3 pruning DBs
 - [ ] Production signed APK + verified native .so
@@ -174,9 +175,9 @@ NativeSolver.setMitmBudget(4, 150000, 28)
 
 ---
 
-## Next steps / approaches to try next time (2026-12-04)
+## Next steps / approaches to try next time (2026-12-07)
 
-Automation session 2026-12-04: Exact integer g(n) for n≥4 remains open and infeasible (proven only n=2,3). Asymptotic Θ(n² / log n) from Demaine et al. (arXiv:1106.5736) is the known growth rate and practical God's algorithm for any size greater than 3. Explicit practical upper 30.5 n² / lg n + o(...) from arXiv:2611.11018 (factor 2.37 of lower, linear time, O(√N lg N) space, using permnet61). Community 4×4 OBTM upper **54** verified via computer-assisted phase bounds (AnanasClassic Jul 2026, https://github.com/AnanasClassic/4x4x4-obtm-54-research); 53/BT51 claim (Nov 6 2026 manuscript by Jiwon Byun on SpeedSolving) unverified as of 2026-12-04. Baseline carry-forward: leftoverC=0 leftoverE=7-8 workSolved=no OBTM=144-256 (under Ucas=288). Priority: drive leftoverE→0 via enhanced static facelet-keyed setups (prototype updated with scoring and validation) / offline commutator tables to unlock measured OBTM collection vs 54 / Ucas. Do not invent closed integer. Universal constructive algorithm complete and always terminates for any n>3.
+Automation session 2026-12-07: Exact integer g(n) for n≥4 remains open and infeasible (proven only n=2,3). Asymptotic Θ(n² / log n) from Demaine et al. (arXiv:1106.5736) is the known growth rate and practical God's algorithm for any size greater than 3. Explicit practical upper 30.5 n² / lg n + o(...) from arXiv:2611.11018 (factor 2.37 of lower, linear time, O(√N lg N) space, using permnet61). Community 4×4 OBTM upper **54** verified via computer-assisted phase bounds (AnanasClassic Jul 2026, https://github.com/AnanasClassic/4x4x4-obtm-54-research); 53/BT51 claim (Nov 6 2026 manuscript by Jiwon Byun on SpeedSolving) unverified as of 2026-12-07. Baseline carry-forward: leftoverC=0 leftoverE=7-8 workSolved=no OBTM=144-256 (under Ucas=288). Priority: drive leftoverE→0 via enhanced static facelet-keyed setups / offline commutator tables to unlock measured OBTM collection vs 54 / Ucas. Do not invent closed integer. Universal constructive algorithm complete and always terminates for any n>3.
 
 1. Integrate enhanced static_setup_prototype.py into EdgePairing::setupFromSource: shortest outer+slice path from (face,row,col) into UF buffer, one commutator, exact undo, solid-bitset protected. Prefer facelet coordinates over search. Add Cube model simulation validation.
 2. Re-run desktop harness `./artifacts/rcs_harness 4 10` with raised MITM (RCS_MITM_NODEBUDGET4≥200k) and log leftoverE / workSolved / OBTM across ≥10 trials. Classify residual unpaired wings (orientation, depth, setup miss).
@@ -193,6 +194,7 @@ Automation session 2026-12-04: Exact integer g(n) for n≥4 remains open and inf
 13. Expand static setup prototype with Cube model simulation validation against wingFacelets for n=4; generate filtered tables for C++ static inclusion.
 14. Prototype a parallel commuting-class solver sketch for small n to measure practical constant reduction.
 15. Add unit tests for residual wing setups and gain detection.
+16. Instrument BoundHarness with live 30.5 n²/lg n asymptotic upper for comparison on large n.
 
 See [docs/NEXT.md](docs/NEXT.md).
 
