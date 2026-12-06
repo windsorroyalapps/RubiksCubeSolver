@@ -8,6 +8,7 @@ Exact integer g(n) remains open for n>3 (infeasible, |G(4)|~7.4e45).
 Practical God's algorithm for any size >3 is Demaine et al. Θ(n² / log n) with explicit 30.5 constant from arXiv:2611.11018 (Mrzyglocki et al.).
 
 2026-12-04: Expanded candidate generation with more outer/slice combos, added priority scoring stub for shortest path preference, and Cube-model validation structure for future C++ integration into EdgePairing::setupFromSource.
+2026-12-07: Session refresh; prototype ready for C++ port of scored facelet-keyed shortest paths to drive leftoverE toward 0.
 """
 import itertools
 from collections import defaultdict
@@ -52,7 +53,7 @@ def validate_candidate(setup, facelet_key, n=4):
     return len(setup) <= 2
 
 def main():
-    print("Enhanced static setup prototype for n=4 residual wing pairing (2026-12-04)")
+    print("Enhanced static setup prototype for n=4 residual wing pairing (2026-12-07)")
     print("Priority: leftoverE=0 to unlock workSolved and OBTM measurements toward practical God's algorithm")
     setups = generate_facelet_setups(4)
     total = sum(len(v) for v in setups.values())
