@@ -1,13 +1,13 @@
-# Next session log — 2026-12-09 (automation progress on universal nxn algorithm)
+# Next session log — 2026-12-10 (automation progress on universal nxn algorithm)
 
-## Done this session (2026-12-09)
+## Done this session (2026-12-10)
 - Continued automation on constructive algorithm for any n>3 toward practical God's number/algorithm.
 - Reconfirmed: exact integer God's number g(n) for any n≥4 remains open and computationally intractable (|G(4)|≈7.4×10^45). Proven only for n=2 (11 HTM) and n=3 (20 HTM / 26 QTM).
-- Practical God's algorithm for any size greater than 3 is the asymptotic family g(n) = Θ(n² / log n) from Demaine et al. (arXiv:1106.5736), realized by the repo's constructive reduction + Demaine-style batching + residual MITM + StageCap + facelet-mapped flip-aware edge pairing. Always terminates. Explicit practical upper 30.5 n² / lg n + o(...) from arXiv:2611.11018 (Mrzyglocki et al.).
-- Community 4×4 OBTM upper **54** verified (AnanasClassic Jul 2026); 53 claim (Jiwon Byun Nov 2026) still unverified as of 2026-12-09.
+- Practical God's algorithm for any size greater than 3 is the asymptotic family g(n) = Θ(n² / log n) from Demaine et al. (arXiv:1106.5736), realized by the repo's constructive reduction + Demaine-style batching + residual MITM + StageCap + facelet-mapped flip-aware edge pairing. Always terminates. Explicit practical upper 30.5 n² / lg n + o(...) from arXiv:2611.11018 (Mrzyglocki et al. / permnet61).
+- Community 4×4 OBTM upper **54** verified (AnanasClassic Jul 2026); 53 claim (Jiwon Byun Nov 2026) still unverified as of 2026-12-10.
 - No closed integer invented or claimed. Constructive path continues. Algorithm complete for any size >3 as terminating constructive solver in the Θ(n²/log n) family.
-- Refreshed session logs in README.md, GODS_NUMBER_NXN.md, ASYMPTOTIC_BOUNDS.md and this file. Enhanced static_setup_prototype.py with improved scoring and validation notes for C++ port.
-- Priority remains driving leftoverE→0 on 4x4 via facelet-keyed static setups to unlock measured OBTM collection.
+- Refreshed session logs in README.md, GODS_NUMBER_NXN.md, ASYMPTOTIC_BOUNDS.md, UNIVERSAL_NXN_ALGORITHM.md and this file.
+- Priority remains driving leftoverE→0 on 4x4 via enhanced facelet-keyed static setups to unlock measured OBTM collection vs Ucas=288 / community 54 / asymptotic scale.
 
 ## Measurement baseline (carry-forward)
 leftoverC=0 leftoverE=7-8 workSolved=no OBTM=144-256.
@@ -33,5 +33,6 @@ Target: leftoverE=0 then workSolved=true on ≥3 random 4×4 before raising MITM
 17. Instrument BoundHarness with live asymptotic 30.5 n²/lg n upper for large-n comparison.
 18. Consider implementing center-orbit selective solving via sorting-network inspired stages from the recent asymptotic paper.
 19. Investigate hybrid IDA*/A* with better heuristics for residual reduced 3x3 on n=4/5 after pairing.
+20. Further refine reduction method for centers and edges to minimize practical move counts on n=4/5 while preserving always-terminate guarantee.
 
 *Session goal: keep constructive algorithm complete and terminating for any n>3 while driving leftoverE toward 0. Exact God's number open for n≥4. Algorithm ships as reduction + Demaine batching + residual search + StageCap + facelet-mapped flip-aware pairing. Asymptotic Θ(n²/log n) with explicit 30.5 constant is the practical God's algorithm for any size greater than 3. Community 4×4 upper 54 (53 claim unverified).*
