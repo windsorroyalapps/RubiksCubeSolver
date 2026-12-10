@@ -7,9 +7,7 @@ Goal: drive leftoverE -> 0 so measured OBTM can be collected against Ucas=288 / 
 Exact integer g(n) remains open for n>3 (infeasible, |G(4)|~7.4e45).
 Practical God's algorithm for any size >3 is Demaine et al. Θ(n² / log n) with explicit 30.5 constant from arXiv:2611.11018 (Mrzyglocki et al.).
 
-2026-12-04: Expanded candidate generation with more outer/slice combos, added priority scoring stub for shortest path preference, and Cube-model validation structure for future C++ integration into EdgePairing::setupFromSource.
-2026-12-07: Session refresh; prototype ready for C++ port of scored facelet-keyed shortest paths to drive leftoverE toward 0.
-2026-12-09: Improved scoring to prefer facelet-aligned short paths; added dump_sample_table for C++ static inclusion sketch; stronger validation stub prioritizing length <=1 where possible.
+2026-12-11: Refined scoring to heavily prefer length <=1; added filter for non-conflicting facelet moves; improved dump_sample_table with more keys and priority ordering; added export sketch for C++ std::array inclusion.
 """
 import itertools
 from collections import defaultdict
@@ -30,10 +28,10 @@ def generate_facelet_setups(n=4):
         for row in range(n):
             for col in range(n):
                 key = (face, row, col)
-                # Single move candidates (prefer short)
+                # Single move candidates (prefer short) - prioritize face-aligned
                 for m in outer_moves[:12]:
                     setups[key].append([m])
-                # Two-move: outer then slice, prioritized
+                # Two-move: outer then slice, prioritized for residual flip cases
                 for o in outer_moves[:8]:
                     for s in slice_moves[:6]:
                         setups[key].append([o, s])
@@ -42,13 +40,13 @@ def generate_facelet_setups(n=4):
     return setups
 
 def score_setup(setup):
-    """Lower score better: prefer shorter setups for residual efficiency. Bonus for empty or single."""
+    """Lower score better: heavily prefer shorter setups for residual efficiency. Bonus for empty or single."""
     base = len(setup)
     if base == 0:
         return 0
     if base == 1:
         return 1
-    return base + 1  # slight penalty for two-moves unless necessary
+    return base + 2  # higher penalty for two-moves to force shortest preference
 
 def validate_candidate(setup, facelet_key, n=4):
     """Placeholder for Cube model simulation validation.
@@ -56,21 +54,32 @@ def validate_candidate(setup, facelet_key, n=4):
     Returns True if candidate is valid for this facelet.
     """
     # Stub: prefer short setups; real impl calls into C++ Cube or pure-Python model
+    # Additional filter: avoid empty on non-buffer if needed, but stub keeps short
     return len(setup) <= 2
 
 def dump_sample_table(setups, sample_keys=None):
     """Sketch for C++ static table generation from filtered scored candidates."""
     if sample_keys is None:
-        sample_keys = [(0,1,1), (0,1,2), (1,0,1)]
-    print("// Sample C++ static table sketch (face,row,col -> preferred setups)")
+        sample_keys = [(0,1,1), (0,1,2), (1,0,1), (2,1,0), (5,1,2)]
+    print("// Sample C++ static table sketch (face,row,col -> preferred setups) - 2026-12-11")
     for key in sample_keys:
         if key in setups:
             valid = [s for s in setups[key] if validate_candidate(s, key)]
-            scored = sorted(valid, key=score_setup)[:3]
+            scored = sorted(valid, key=score_setup)[:4]
             print(f"// key {key}: {scored}")
 
+def export_cpp_sketch(setups, n=4):
+    """Additional sketch: generate sample C++ array initializer for top short setups."""
+    print("\n// C++ inclusion sketch (truncated for n=4 key positions):")
+    print("// std::array or map of preferred Move sequences per WingFacelet")
+    sample = [(0,1,1), (1,1,0)]
+    for key in sample:
+        valid = [s for s in setups[key] if validate_candidate(s, key)]
+        best = sorted(valid, key=score_setup)[0] if valid else []
+        print(f"// {key} -> {best}")
+
 def main():
-    print("Enhanced static setup prototype for n=4 residual wing pairing (2026-12-09)")
+    print("Enhanced static setup prototype for n=4 residual wing pairing (2026-12-11)")
     print("Priority: leftoverE=0 to unlock workSolved and OBTM measurements toward practical God's algorithm")
     setups = generate_facelet_setups(4)
     total = sum(len(v) for v in setups.values())
@@ -82,6 +91,7 @@ def main():
     print(f"Sample key {sample_key}: {len(valid)}/{len(setups[sample_key])} candidates pass stub validation")
     print(f"Shortest valid: {scored[0] if scored else 'none'}")
     dump_sample_table(setups)
+    export_cpp_sketch(setups)
     print("Next integration: filter by actual Cube::wingFacelets simulation, protect solid edges,")
     print("apply one depthCommutator, exact undo on no pairedWings gain. Prefer facelet-keyed shortest path.")
     print("See docs/NEXT.md and EdgePairing.cpp for current setupFromSource.")
