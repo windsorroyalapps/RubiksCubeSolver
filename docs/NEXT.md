@@ -1,13 +1,13 @@
-# Next session log — 2026-12-11 (automation progress on universal nxn algorithm)
+# Next session log — 2026-12-12 (automation progress on universal nxn algorithm)
 
-## Done this session (2026-12-11)
+## Done this session (2026-12-12)
 - Continued automation on constructive algorithm for any n>3 toward practical God's number/algorithm.
 - Reconfirmed: exact integer God's number g(n) for any n≥4 remains open and computationally intractable (|G(4)|≈7.4×10^45). Proven only for n=2 (11 HTM) and n=3 (20 HTM / 26 QTM).
 - Practical God's algorithm for any size greater than 3 is the asymptotic family g(n) = Θ(n² / log n) from Demaine et al. (arXiv:1106.5736), realized by the repo's constructive reduction + Demaine-style batching + residual MITM + StageCap + facelet-mapped flip-aware edge pairing. Always terminates. Explicit practical upper 30.5 n² / lg n + o(...) from arXiv:2611.11018 (Mrzyglocki et al. / permnet61).
-- Community 4×4 OBTM upper **54** verified (AnanasClassic Jul 2026, GitHub proof artifact); 53/BT51 claim (Jiwon Byun Nov 6 2026 manuscript on SpeedSolving) still unverified as of 2026-12-11. No independent reproduction or accepted proof found.
+- Community 4×4 OBTM upper **54** verified (AnanasClassic Jul 2026, GitHub proof artifact); 53/BT51 claim (Jiwon Byun Nov 6 2026 manuscript on SpeedSolving) still unverified as of 2026-12-12. No independent reproduction or accepted proof found.
 - No closed integer invented or claimed. Constructive path continues. Algorithm complete for any size >3 as terminating constructive solver in the Θ(n²/log n) family.
-- Enhanced static_setup_prototype.py with refined scoring, additional candidate filters, and improved C++ dump sketch for facelet-keyed shortest paths to drive leftoverE→0.
-- Refreshed session logs in README.md, GODS_NUMBER_NXN.md, ASYMPTOTIC_BOUNDS.md, UNIVERSAL_NXN_ALGORITHM.md and this file.
+- Enhanced static_setup_prototype.py with priority ordering for face-aligned short setups, refined validation stub notes for solid-edge protection and Cube simulation, and improved C++ dump sketch for facelet-keyed shortest paths to drive leftoverE→0.
+- Refreshed session logs in README.md and this file.
 - Priority remains driving leftoverE→0 on 4x4 via enhanced facelet-keyed static setups to unlock measured OBTM collection vs Ucas=288 / community 54 / asymptotic scale.
 
 ## Measurement baseline (carry-forward)
@@ -25,7 +25,7 @@ Target: leftoverE=0 then workSolved=true on ≥3 random 4×4 before raising MITM
 8. 3×3 dense pruning DBs toward proven HTM 20.
 9. Never invent closed integer g(4). Window 35–54 OBTM. Asymptotic Θ(n²/log n) is the general algorithm for size >3.
 10. CI: verify lib*.so; adaptive icons; production signed APK.
-11. Review AnanasClassic 54 phase bounds for constructive stage integration; monitor independent verification of the 53 claim (still open as of 2026-12-11).
+11. Review AnanasClassic 54 phase bounds for constructive stage integration; monitor independent verification of the 53 claim (still open as of 2026-12-12).
 12. Expand prototype with full Cube model simulation validation for n=4 facelet paths; generate filtered tables for C++ static inclusion.
 13. Explore additional residual MITM depth increases and multi-round center orbit BFS tuning for lower measured OBTM on small n.
 14. Document and port explicit constants from arXiv:2611.11018 more deeply into BoundHarness for large-n practical U(n).
