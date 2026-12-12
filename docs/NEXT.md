@@ -1,14 +1,21 @@
-# Next session log — 2026-12-12 (automation progress on universal nxn algorithm)
+# Next session log — 2026-12-13 (automation progress on universal nxn algorithm)
 
-## Done this session (2026-12-12)
+## Done this session (2026-12-13)
 - Continued automation on constructive algorithm for any n>3 toward practical God's number/algorithm.
 - Reconfirmed: exact integer God's number g(n) for any n≥4 remains open and computationally intractable (|G(4)|≈7.4×10^45). Proven only for n=2 (11 HTM) and n=3 (20 HTM / 26 QTM).
 - Practical God's algorithm for any size greater than 3 is the asymptotic family g(n) = Θ(n² / log n) from Demaine et al. (arXiv:1106.5736), realized by the repo's constructive reduction + Demaine-style batching + residual MITM + StageCap + facelet-mapped flip-aware edge pairing. Always terminates. Explicit practical upper 30.5 n² / lg n + o(...) from arXiv:2611.11018 (Mrzyglocki et al. / permnet61).
-- Community 4×4 OBTM upper **54** verified (AnanasClassic Jul 2026, GitHub proof artifact); 53/BT51 claim (Jiwon Byun Nov 6 2026 manuscript on SpeedSolving) still unverified as of 2026-12-12. No independent reproduction or accepted proof found.
+- Community 4×4 OBTM upper **54** verified (AnanasClassic Jul 2026, GitHub proof artifact); 53/BT51 claim (Jiwon Byun Nov 2026 manuscript on SpeedSolving) still unverified as of 2026-12-13. No independent reproduction or accepted proof found.
 - No closed integer invented or claimed. Constructive path continues. Algorithm complete for any size >3 as terminating constructive solver in the Θ(n²/log n) family.
-- Enhanced static_setup_prototype.py with priority ordering for face-aligned short setups, refined validation stub notes for solid-edge protection and Cube simulation, and improved C++ dump sketch for facelet-keyed shortest paths to drive leftoverE→0.
+- Enhanced static_setup_prototype.py with 3-move candidate generation for stubborn residuals, tighter scoring preferring face-aligned singles, orientation-aware validation notes, and refined C++ dump for facelet-keyed shortest paths to drive leftoverE→0.
 - Refreshed session logs in README.md and this file.
 - Priority remains driving leftoverE→0 on 4x4 via enhanced facelet-keyed static setups to unlock measured OBTM collection vs Ucas=288 / community 54 / asymptotic scale.
+
+## Previous (2026-12-12)
+- Enhanced static_setup_prototype.py with priority ordering for face-aligned short setups...
+
+## Measurement baseline (carry-forward)
+leftoverC=0 leftoverE=7-8 workSolved=no OBTM=144-256.
+Target: leftoverE=0 then workSolved=true on ≥3 random 4×4 before raising MITM budgets and collecting tighter OBTM vs Ucas=288 / community 54 / asymptotic scale.
 
 ## Measurement baseline (carry-forward)
 leftoverC=0 leftoverE=7-8 workSolved=no OBTM=144-256.

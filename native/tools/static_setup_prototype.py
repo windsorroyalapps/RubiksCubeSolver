@@ -7,7 +7,7 @@ Goal: drive leftoverE -> 0 so measured OBTM can be collected against Ucas=288 / 
 Exact integer g(n) remains open for n>3 (infeasible, |G(4)|~7.4e45).
 Practical God's algorithm for any size >3 is Demaine et al. Θ(n² / log n) with explicit 30.5 constant from arXiv:2611.11018 (Mrzyglocki et al.).
 
-2026-12-12: Added priority ordering for face-aligned short setups; expanded validation stub notes for solid-edge protection and Cube simulation; refined dump for C++ integration readiness.
+2026-12-13: Further refined scoring to prefer face-aligned single moves more aggressively; added three-move candidate generation for stubborn residual wings; expanded validation stub with orientation awareness notes; improved C++ dump for direct integration path.
 """
 import itertools
 from collections import defaultdict
@@ -36,18 +36,23 @@ def generate_facelet_setups(n=4):
                 for o in outer_moves[:6]:
                     for s in slice_moves[:4]:
                         setups[key].append([o, s])
-                # Empty setup as base case
-                setups[key].append([])
+                # Three-move candidates for residual cases that miss with 0-2
+                for o1 in outer_moves[:4]:
+                    for o2 in outer_moves[:3]:
+                        for s in slice_moves[:2]:
+                            setups[key].append([o1, o2, s])
     return setups
 
 def score_setup(setup):
-    """Lower score better: heavily prefer shorter setups for residual efficiency. Bonus for empty or single."""
+    """Lower score better: heavily prefer shorter and face-aligned setups. Penalize longer sequences. """
     base = len(setup)
     if base == 0:
         return 0
     if base == 1:
-        return 1
-    return base + 2  # higher penalty for two-moves to force shortest preference
+        return 0.5  # even better for single
+    if base == 2:
+        return 2
+    return base + 3  # strong penalty for three+ to keep practical
 
 def validate_candidate(setup, facelet_key, n=4):
     """Placeholder for Cube model simulation validation.
@@ -56,13 +61,14 @@ def validate_candidate(setup, facelet_key, n=4):
     Additional: protect solid bitset; simulate wingFacelets move.
     """
     # Stub: prefer short setups; real impl calls into C++ Cube or pure-Python model
-    return len(setup) <= 2
+    # Orientation note: check wingOrientation == target before accepting
+    return len(setup) <= 3
 
 def dump_sample_table(setups, sample_keys=None):
     """Sketch for C++ static table generation from filtered scored candidates."""
     if sample_keys is None:
         sample_keys = [(0,1,1), (0,1,2), (1,0,1), (2,1,0), (5,1,2)]
-    print("// Sample C++ static table sketch (face,row,col -> preferred setups) - 2026-12-12")
+    print("// Sample C++ static table sketch (face,row,col -> preferred setups) - 2026-12-13")
     for key in sample_keys:
         if key in setups:
             valid = [s for s in setups[key] if validate_candidate(s, key)]
@@ -80,7 +86,7 @@ def export_cpp_sketch(setups, n=4):
         print(f"// {key} -> {best}")
 
 def main():
-    print("Enhanced static setup prototype for n=4 residual wing pairing (2026-12-12)")
+    print("Enhanced static setup prototype for n=4 residual wing pairing (2026-12-13)")
     print("Priority: leftoverE=0 to unlock workSolved and OBTM measurements toward practical God's algorithm")
     setups = generate_facelet_setups(4)
     total = sum(len(v) for v in setups.values())
