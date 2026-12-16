@@ -2,12 +2,12 @@
 """Enhanced static facelet-to-setup prototype for 4x4 residual unpaired wings.
 
 Generates candidate shortest outer+slice setups from facelet positions into UF buffer.
-Goal: drive leftoverE -> 0 so measured OBTM can be collected against Ucas=288 / community 54 / asymptotic 30.5 n²/lg n.
+Goal: drive leftoverE -> 0 so measured OBTM can be collected against Ucas=288 / community 54 / asymptotic 14.75 n²/lg n.
 
 Exact integer g(n) remains open for n>3 (infeasible, |G(4)|~7.4e45).
-Practical God's algorithm for any size >3 is Demaine et al. Θ(n² / log n) with explicit 30.5 constant from arXiv:2611.11018 (Mrzyglocki et al.).
+Practical God's algorithm for any size >3 is Demaine et al. Θ(n² / log n) with explicit 14.75 constant from arXiv:2611.11018v2 (Mrzyglocki et al.).
 
-2026-12-13: Further refined scoring to prefer face-aligned single moves more aggressively; added three-move candidate generation for stubborn residual wings; expanded validation stub with orientation awareness notes; improved C++ dump for direct integration path.
+2026-12-17: Added 4-move candidate stubs for stubborn residual cases; refined scoring to more aggressively prefer face-aligned short setups; expanded validation notes.
 """
 import itertools
 from collections import defaultdict
@@ -17,7 +17,7 @@ FACES = ['U', 'R', 'F', 'D', 'L', 'B']
 
 def generate_facelet_setups(n=4):
     """Prototype lookup ideas: for each possible wing facelet (face,row,col),
-    generate 0-2 move outer+slice setups that could position it into UF buffer.
+    generate 0-4 move outer+slice setups that could position it into UF buffer.
     In real C++ this becomes a static table or computed path with solid-bitset protection.
     """
     setups = defaultdict(list)
@@ -41,6 +41,12 @@ def generate_facelet_setups(n=4):
                     for o2 in outer_moves[:3]:
                         for s in slice_moves[:2]:
                             setups[key].append([o1, o2, s])
+                # Four-move stubs for stubborn residuals (limited to keep practical)
+                for o1 in outer_moves[:2]:
+                    for o2 in outer_moves[:2]:
+                        for s1 in slice_moves[:1]:
+                            for s2 in slice_moves[:1]:
+                                setups[key].append([o1, o2, s1, s2])
     return setups
 
 def score_setup(setup):
@@ -49,10 +55,12 @@ def score_setup(setup):
     if base == 0:
         return 0
     if base == 1:
-        return 0.5  # even better for single
+        return 0.4  # even better for single face-aligned
     if base == 2:
-        return 2
-    return base + 3  # strong penalty for three+ to keep practical
+        return 1.8
+    if base == 3:
+        return base + 2
+    return base + 5  # strong penalty for four+ to keep practical
 
 def validate_candidate(setup, facelet_key, n=4):
     """Placeholder for Cube model simulation validation.
@@ -62,13 +70,13 @@ def validate_candidate(setup, facelet_key, n=4):
     """
     # Stub: prefer short setups; real impl calls into C++ Cube or pure-Python model
     # Orientation note: check wingOrientation == target before accepting
-    return len(setup) <= 3
+    return len(setup) <= 4
 
 def dump_sample_table(setups, sample_keys=None):
     """Sketch for C++ static table generation from filtered scored candidates."""
     if sample_keys is None:
         sample_keys = [(0,1,1), (0,1,2), (1,0,1), (2,1,0), (5,1,2)]
-    print("// Sample C++ static table sketch (face,row,col -> preferred setups) - 2026-12-13")
+    print("// Sample C++ static table sketch (face,row,col -> preferred setups) - 2026-12-17")
     for key in sample_keys:
         if key in setups:
             valid = [s for s in setups[key] if validate_candidate(s, key)]
@@ -86,7 +94,7 @@ def export_cpp_sketch(setups, n=4):
         print(f"// {key} -> {best}")
 
 def main():
-    print("Enhanced static setup prototype for n=4 residual wing pairing (2026-12-13)")
+    print("Enhanced static setup prototype for n=4 residual wing pairing (2026-12-17)")
     print("Priority: leftoverE=0 to unlock workSolved and OBTM measurements toward practical God's algorithm")
     setups = generate_facelet_setups(4)
     total = sum(len(v) for v in setups.values())
