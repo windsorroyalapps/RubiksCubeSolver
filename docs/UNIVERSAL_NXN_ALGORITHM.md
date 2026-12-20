@@ -9,7 +9,7 @@ Contract. This is the constructive solver the repo ships. It is not a proof of G
 - Prints counting lower L(n) = floor(ln|G|/ln|S|) from Hardwick, lifted to community 35 (n=4) and 52 (n=5).
 - Prints L_fixed, gap, Ucas, OBTM, leftoverC, leftoverE.
 - Exact integer g(n) for n >= 4 is open. Do not publish a closed diameter.
-- Community 4x4 OBTM upper now **54** (Jul 2026 computer-assisted phase bound, AnanasClassic GitHub artifact). Unverified 53 / BT 51 claim (Nov 2026 manuscript) noted but not adopted as of 2026-12-15.
+- Community 4x4 OBTM upper now **54** (Jul 2026 computer-assisted phase bound, AnanasClassic GitHub artifact). Unverified 53 / BT 51 claim (Nov 2026 manuscript) noted but not adopted as of 2026-12-21.
 - Asymptotic diameter g(n) = Θ(n² / log n) (Demaine et al., arXiv:1106.5736). Upper from parallelizing O(n²) folk algorithms via shared slice moves on O(n²/log n) commuting classes; lower from counting.
 - **2026-12-15:** arXiv:2611.11018v2 provides explicit practical algorithm with **14.75 n² / lg n + o(n²/lg n)** moves (within 1.15+o(1) of lower), linear time, O(√N lg N) space. First practical O(n²/lg n) solver. Prior v1 was 30.5. This repo's constructive path is in the same family and can adopt the tighter constants and parallel techniques (permnet, sorting-networks).
 
@@ -29,13 +29,13 @@ ClusterScheduler
   -> BoundHarness
 ```
 
-## 2026-12-15 edge step note
+## 2026-12-21 edge step note
 
-Reconfirmed asymptotic Θ(n²/log n) as the practical God's algorithm for any size >3. Exact g(n) open for n>=4. Community 4x4 OBTM upper **54** verified (AnanasClassic Jul 2026 computer-assisted phase bounds, GitHub artifact https://github.com/AnanasClassic/4x4x4-obtm-54-research). Nov 2026 manuscript claim OBTM≤53 / BT≤51 remains unverified. Explicit constant now **14.75 n²/lg n** from arXiv:2611.11018v2 is the tightest known practical upper. leftoverE remains the completeness gate after leftoverC=0. Next is facelet-shortest path, static tables, and explicit Demaine commuting-class parallel refinements (including sorting-network inspired center stages and permnet techniques) to drive measured OBTM toward Ucas=288 and community 54. Constructive algorithm always terminates.
+Reconfirmed asymptotic Θ(n²/log n) as the practical God's algorithm for any size >3. Exact g(n) open for n>=4. Community 4x4 OBTM upper **54** verified (AnanasClassic Jul 2026 computer-assisted phase bounds, GitHub artifact https://github.com/AnanasClassic/4x4x4-obtm-54-research). Nov 2026 manuscript claim OBTM≤53 / BT≤51 remains unverified. Explicit constant now **14.75 n²/lg n** from arXiv:2611.11018v2 is the tightest known practical upper. leftoverE remains the completeness gate after leftoverC=0. Next is facelet-shortest path with refined scoring, static tables, and explicit Demaine commuting-class parallel refinements (including sorting-network inspired center stages and permnet techniques) to drive measured OBTM toward Ucas=288 and community 54. Constructive algorithm always terminates.
 
 ## Previous notes retained for history
 
-(See prior commits for 2026-12-12 and earlier edge step notes.)
+(See prior commits for 2026-12-20 and earlier edge step notes.)
 
 ## What is not claimed
 
