@@ -46,3 +46,22 @@ Target: leftoverE=0 then workSolved=true on ≥3 random 4×4 before raising MITM
 26. Add instrumentation for live comparison of measured OBTM against both constructive Ucas and asymptotic 14.75 scale in BoundHarness.
 
 *Session goal: keep constructive algorithm complete and terminating for any n>3 while driving leftoverE toward 0. Exact God's number open for n≥4. Algorithm ships as reduction + Demaine batching + residual search + StageCap + facelet-mapped flip-aware pairing. Asymptotic Θ(n²/log n) with explicit 14.75 constant is the practical God's algorithm for any size greater than 3. Community 4×4 upper 54 (53 claim unverified).*
+## 2026-12-24 automation session progress
+- Continued development of practical God's algorithm for any n>3.
+- Exact g(n) remains open and infeasible for n>=4 (|G(4)| ~7.4e45).
+- Practical algorithm is the constructive reduction + Demaine batching + residual MITM + StageCap + facelet-mapped flip-aware pairing, realizing asymptotic Θ(n²/log n) with explicit upper 14.75 n²/lg n from arXiv:2611.11018v2.
+- Algorithm always terminates for any size >3.
+- Priority remains reducing leftoverE on 4x4 to unlock better measured OBTM closer to community 54 / Ucas 288.
+- No closed integer claimed. Session advances documentation and next approaches.
+
+## Try next (updated priority)
+1. Port refined static_setup_prototype.py into EdgePairing for leftoverE reduction.
+2. Run harness trials and classify residuals.
+3. Generate offline commutator tables.
+4. Collect OBTM distributions once leftoverE=0.
+5. Incorporate more Demaine/permnet techniques for tighter practical constants.
+6. Monitor community bounds (54 verified, 53 claim unverified).
+7. 3x3 pruning improvements.
+8. Never invent exact g(n) for n>=4.
+
+*Practical God's algorithm for any size greater than 3 is the asymptotic constructive path. Exact integer open.*

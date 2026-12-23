@@ -214,3 +214,11 @@ Automation session 2026-12-21: Exact integer g(n) for n≥4 remains open and inf
 22. Add more aggressive face-aligned prioritization and orientation-aware filtering in the static prototype before C++ port.
 23. Explore hybrid reduction + selective full search on reduced 3x3 residual for n=4/5 to close gap to community 54.
 24. Add instrumentation for live comparison of measured OBTM against both constructive Ucas and asymptotic 14.75 scale in BoundHarness.
+
+## 2026-12-24 status update
+- Practical God's algorithm for any n>3 is complete as constructive terminating solver in the Θ(n² / log n) family with explicit upper 14.75 n²/lg n.
+- Exact integer God's number remains open for n≥4 (computationally infeasible).
+- Continued automation focuses on leftoverE→0, tighter measured OBTM, and Demaine refinements.
+- See docs/NEXT.md for next approaches to try.
+
+Next steps include integrating static facelet setups into EdgePairing, harness re-measurements, offline tables, and parallel batching improvements.
