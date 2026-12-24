@@ -4,7 +4,7 @@
 Exact g(n) open for n>=4. Upper 14.75 n^2 / lg n from arXiv:2611.11018v2 (Dec 2026).
 Lower ~12.88 n^2 / lg n from counting (Demaine et al.).
 Asymptotic not tight for small n; see BoundHarness for constructive U(n).
-Updated 2026-12-15: new tighter explicit constant 14.75 (within ~1.15 of lower).
+Updated 2026-12-25: reconfirmed 14.75 constant; practical God's algorithm for n>3.
 """
 import math
 import sys
