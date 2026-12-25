@@ -6,7 +6,7 @@ Exact integer God's number g(n) is known only for n=2 (11 HTM) and n=3 (20 HTM).
 - Lower bound: Ω(n² / log n) from counting argument (Demaine et al., arXiv:1106.5736). Explicit ~12.88 n² / lg n for the leading constant.
 - Upper bound: O(n² / log n) via parallel batching of commuting cubie classes.
 - Explicit practical upper: **14.75 n² / lg n + o(n² / lg n)** (arXiv:2611.11018v2, Dec 2026). Within factor ~1.15 of lower for large n. Linear time, O(√N lg N) extra space. Tightest known explicit constant (prior 30.5, then ~10^40 implicit).
-- Community 4×4 OBTM: upper 54 (verified Jul 2026 AnanasClassic, public GitHub artifact); 53 / BT 51 claim (Nov 6 2026 manuscript by Jiwon Byun) unverified as of 2026-12-21.
+- Community 4×4 OBTM: upper 54 (verified Jul 2026 AnanasClassic, public GitHub artifact); 53 / BT 51 claim (Nov 6 2026 manuscript by Jiwon Byun) unverified as of 2026-12-26.
 - Large Cube Benchmark: https://www.largecubebench.org/ (tracks solvers including the new 14.75 algorithms).
 
 ## Approximate bounds for small n
@@ -32,4 +32,4 @@ The universal constructive pipeline (reduction + Demaine-style BatchGroups + res
 
 See BoundHarness, docs/GODS_NUMBER_NXN.md, docs/UNIVERSAL_NXN_ALGORITHM.md.
 
-*Updated 2026-12-21 automation session. Algorithm for any size >3 is this constructive Θ(n²/log n) solver. Exact diameter open. Community 4x4 OBTM 54 verified (53 claim unverified). Explicit asymptotic upper now 14.75.*
+*Updated 2026-12-26 automation session. Algorithm for any size >3 is this constructive Θ(n²/log n) solver. Exact diameter open. Community 4x4 OBTM 54 verified (53 claim unverified). Explicit asymptotic upper now 14.75.*
