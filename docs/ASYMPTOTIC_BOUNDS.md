@@ -32,4 +32,4 @@ The universal constructive pipeline (reduction + Demaine-style BatchGroups + res
 
 See BoundHarness, docs/GODS_NUMBER_NXN.md, docs/UNIVERSAL_NXN_ALGORITHM.md.
 
-*Updated 2026-12-26 automation session. Algorithm for any size >3 is this constructive Θ(n²/log n) solver. Exact diameter open. Community 4x4 OBTM 54 verified (53 claim unverified). Explicit asymptotic upper now 14.75.*
+*Updated 2026-12-31 automation session. Algorithm for any size >3 is this constructive Θ(n²/log n) solver. Exact diameter open. Community 4x4 OBTM 54 verified (53 claim unverified). Explicit asymptotic upper now 14.75. Ready for slotnet/permnet porting to tighten practical constants.*
