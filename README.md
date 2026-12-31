@@ -112,7 +112,7 @@ NativeSolver.setMitmBudget(4, 150000, 28)
 
 ---
 
-## Status (2026-12-31)
+## Status (2027-01-01)
 - [x] GodsAlgorithm + Kociemba IDA* (3×3)
 - [x] nxn reduction + parity for any n≥4
 - [x] ClusterScheduler + BatchGroups + BatchSolver
@@ -178,6 +178,7 @@ NativeSolver.setMitmBudget(4, 150000, 28)
 - [x] **2026-12-21 refined static_setup_prototype.py scoring (stronger 1-2 move preference, 6-move stubs); refreshed session logs in NEXT.md, ASYMPTOTIC_BOUNDS.md, README; reconfirmed asymptotic Θ(n²/log n) as practical God's algorithm for any size greater than 3 with explicit 14.75 n²/lg n upper; exact integer open for n≥4; 4x4 OBTM 54 verified (53 claim unverified); continued leftoverE→0 priority**
 - [x] **2026-12-26 refreshed session logs in NEXT.md; reconfirmed asymptotic Θ(n²/log n) as practical God's algorithm for any size greater than 3 with explicit 14.75 n²/lg n upper; exact integer open for n≥4; 4x4 OBTM 54 verified (53 claim unverified); continued leftoverE→0 priority**
 - [x] **2026-12-31 refreshed session logs in NEXT.md and README; reconfirmed asymptotic Θ(n²/log n) as practical God's algorithm for any size greater than 3 with explicit 14.75 n²/lg n upper from arXiv:2611.11018v2; exact integer open for n≥4; 4x4 OBTM 54 verified (53 claim unverified); continued leftoverE→0 priority and slotnet porting readiness**
+- [x] **2027-01-01 refreshed session logs in NEXT.md and README; reconfirmed asymptotic Θ(n²/log n) as practical God's algorithm for any size greater than 3 with explicit 14.75 n²/lg n upper from arXiv:2611.11018v2; exact integer open for n≥4; 4x4 OBTM 54 verified (53 claim unverified); continued leftoverE→0 priority and slotnet/permnet porting readiness**
 - [ ] EdgePairing leftoverE=0 on random 4×4 (**priority gate** — harness re-measure after expanded commutators and prototype; session continues attack)
 - [ ] Perfect offline 3×3 pruning DBs
 - [ ] Production signed APK + verified native .so
@@ -188,27 +189,8 @@ NativeSolver.setMitmBudget(4, 150000, 28)
 
 ---
 
-## Next steps / approaches to try next time (2026-12-31)
+## Next steps / approaches to try next time (2027-01-01)
 
-Automation session 2026-12-31: Exact integer g(n) for n≥4 remains open and infeasible (proven only n=2,3). Asymptotic Θ(n² / log n) from Demaine et al. (arXiv:1106.5736) is the known growth rate and practical God's algorithm for any size greater than 3. Explicit practical upper **14.75 n² / lg n + o(...)** from arXiv:2611.11018v2 (factor ~1.15 of lower, linear time, O(√N lg N) space). Community 4×4 OBTM upper **54** verified via computer-assisted phase bounds (AnanasClassic Jul 2026); 53/BT51 claim (Jiwon Byun Nov 2026) still unverified. Baseline carry-forward: leftoverC=0 leftoverE=7-8 workSolved=no OBTM=144-256 (under Ucas=288). Priority: drive leftoverE\to0 via enhanced static facelet-keyed setups / offline commutator tables to unlock measured OBTM collection vs 54 / Ucas. Do not invent closed integer. Universal constructive algorithm complete and always terminates for any n>3. Next: prototype slotnet-style stages for closer approach to 14.75 constant.
+Automation session 2027-01-01: Exact integer g(n) for n≥4 remains open and infeasible (proven only n=2,3). Asymptotic Θ(n² / log n) from Demaine et al. (arXiv:1106.5736) is the known growth rate and practical God's algorithm for any size greater than 3. Explicit practical upper **14.75 n² / lg n + o(...)** from arXiv:2611.11018v2 (factor ~1.15 of lower, linear time, O(√N lg N) space). Community 4×4 OBTM upper **54** verified via computer-assisted phase bounds (AnanasClassic Jul 2026); 53/BT51 claim (Jiwon Byun Nov 2026) still unverified. Baseline carry-forward: leftoverC=0 leftoverE=7-8 workSolved=no OBTM=144-256 (under Ucas=288). Priority: drive leftoverE→0 via enhanced static facelet-keyed setups / offline commutator tables to unlock measured OBTM collection vs 54 / Ucas. Do not invent closed integer. Universal constructive algorithm complete and always terminates for any n>3. Next: prototype slotnet-style stages for closer approach to 14.75 constant; explore multi-agent residual search for 4x4.
 
-1. Integrate refined static_setup_prototype.py (now with stronger 1-2 move scoring, 6-move extreme stubs, orientation notes) into EdgePairing::setupFromSource: shortest outer+slice path from (face,row,col) into UF buffer, one commutator, exact undo, solid-bitset protected. Prefer facelet coordinates over search. Add Cube model simulation validation.
-2. Re-run desktop harness `./artifacts/rcs_harness 4 10` with raised MITM (RCS_MITM_NODEBUDGET4≥200k) and log leftoverE / workSolved / OBTM across ≥10 trials. Classify residual unpaired wings (orientation, depth, setup miss).
-3. Offline static edge-commutator tables (12 edges × depths × flip × orientations) for n=4/5 so pairOne becomes pure lookup; eliminate residual unpaired wings.
-4. Once leftoverE=0 and workSolved=true on ≥3 random 4×4: raise MITM further, collect measured OBTM distribution vs Ucas=288 / community 54 / asymptotic 14.75 scale.
-5. Explicit Demaine parallel cubie commuting-class batching refinements (partition O(n²/log n) classes, parallel O(log n) shared slices) to shrink practical U(n); port constants and techniques from arXiv:2611.11018v2 (permnet, sorting-networks, slotnet) into BatchGroups/ClusterScheduler.
-6. Optional Demigod-style probabilistic diameter estimator (sampling, not claimed exact) reporting for n=4/5 as instrumentation.
-7. Surface leftoverE/workSolved in Android UI only after clean solves.
-8. 3×3 dense pruning DBs toward proven HTM 20.
-9. Never invent closed integer g(4). |G(4)|≈7.4e45. Window 35–54 OBTM. Asymptotic diameter Θ(n²/log n) is the general algorithm for size >3. Constructive path realises a practical terminating solver in that family. Explicit upper 14.75 n²/lg n.
-10. CI: verify lib*.so; adaptive icons; production signed APK.
-11. Review and potentially integrate verified phase bounds from AnanasClassic 54 research into constructive stages; monitor independent verification of the 53 claim (Jiwon Byun PDF on SpeedSolving).
-12. Explore integration of permnet61-style parallelization from arXiv:2611.11018v2 into BatchGroups/ClusterScheduler for tighter practical constants on large n. Consider implementing center-orbit selective solving via sorting-network inspired stages.
-13. Expand static setup prototype with Cube model simulation validation against wingFacelets for n=4; generate filtered tables for C++ static inclusion.
-14. Prototype a parallel commuting-class solver sketch for small n to measure practical constant reduction.
-15. Add unit tests for residual wing setups and gain detection.
-16. Instrument BoundHarness with live 14.75 n²/lg n asymptotic upper for comparison on large n.
-17. Investigate hybrid IDA*/A* with better heuristics for residual reduced 3x3 on n=4/5 after pairing.
-18. Further refine reduction method for centers and edges to minimize practical move counts on n=4/5 while preserving always-terminate guarantee.
-19. Integrate ML-inspired diffusion/beam ideas for residual stages on small n without sacrificing determinism.
-20. Prototype a slotnet-inspired stage for center orbits on larger n to approach the 14.75 constant more closely in practice.
+See full prioritized list in [docs/NEXT.md](docs/NEXT.md).
