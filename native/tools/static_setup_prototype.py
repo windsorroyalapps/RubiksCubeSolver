@@ -7,7 +7,7 @@ Goal: drive leftoverE -> 0 so measured OBTM can be collected against Ucas=288 / 
 Exact integer g(n) remains open for n>3 (infeasible, |G(4)|~7.4e45).
 Practical God's algorithm for any size >3 is Demaine et al. Θ(n² / log n) with explicit 14.75 constant from arXiv:2611.11018v2 (Mrzyglocki et al.).
 
-2026-12-26: Session refresh; scoring remains optimized for 1-2 move preference; ready for C++ port and Cube model validation.
+2027-01-02: Session refresh; scoring remains optimized for 1-2 move preference; ready for C++ port and Cube model validation. Monitoring new 4x4 bound claims.
 """
 import itertools
 from collections import defaultdict
@@ -95,7 +95,7 @@ def dump_sample_table(setups, sample_keys=None):
     """Sketch for C++ static table generation from filtered scored candidates."""
     if sample_keys is None:
         sample_keys = [(0,1,1), (0,1,2), (1,0,1), (2,1,0), (5,1,2)]
-    print("// Sample C++ static table sketch (face,row,col -> preferred setups) - 2026-12-26")
+    print("// Sample C++ static table sketch (face,row,col -> preferred setups) - 2027-01-02")
     for key in sample_keys:
         if key in setups:
             valid = [s for s in setups[key] if validate_candidate(s, key)]
@@ -114,7 +114,7 @@ def export_cpp_sketch(setups, n=4):
         print(f"// {key} -> {best}")
 
 def main():
-    print("Enhanced static setup prototype for n=4 residual wing pairing (2026-12-26)")
+    print("Enhanced static setup prototype for n=4 residual wing pairing (2027-01-02)")
     print("Priority: leftoverE=0 to unlock workSolved and OBTM measurements toward practical God's algorithm")
     setups = generate_facelet_setups(4)
     total = sum(len(v) for v in setups.values())
@@ -131,6 +131,7 @@ def main():
     print("apply one depthCommutator, exact undo on no pairedWings gain. Prefer facelet-keyed shortest path.")
     print("See docs/NEXT.md and EdgePairing.cpp for current setupFromSource.")
     print("Asymptotic practical God's algorithm remains Θ(n²/log n) for any n>3; exact integer open.")
+    print("Monitoring Dec 2026 4x4 BTM lower/upper claims (unverified).")
 
 if __name__ == "__main__":
     main()

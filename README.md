@@ -89,7 +89,7 @@ Exact diameter open for n≥4. Constructive algorithm always terminates. Practic
 | n | L(n) ≥ | L_fixed | log10|G| | Constructive U(n) | gap U−L | Community OBTM upper |
 |---|--------|---------|------------|-------------------|---------|----------------------|
 | 3 | **20** | **20** | 19.64 | **20** | 0 | **20** (proven) |
-| 4 | 35 | 32 | 45.87 | **501** / Ucas **288** | 466 | **54** (Jul 2026); unverified 53 claim (Nov 2026) |
+| 4 | 35 | 32 | 45.87 | **501** / Ucas **288** | 466 | **54** (Jul 2026); unverified 53 claim (Nov 2026); Dec 2026 BTM lower claims ≥30 and upper reductions (unverified) |
 | 5 | **52** | 47 | 74.45 | **878** / Ucas **410** | 826 | ~130 claimed |
 | 6 | 67 | 66 | 116.20 | **1727** | 1660 | open |
 | 7 | 92 | 92 | 160.29 | **2472** | 2380 | open |
@@ -97,7 +97,7 @@ Exact diameter open for n≥4. Constructive algorithm always terminates. Practic
 | 9 | 149 | 149 | 277.15 | **4802** | 4653 | open |
 | 10 | 179 | 178 | 349.92 | **6387** | 6208 | open |
 
-4×4 probabilistic estimates ~41 HTM / ~48 QTM. Community OBTM window currently 35–54 (53 claim unverified).
+4×4 probabilistic estimates ~41 HTM / ~48 QTM. Community OBTM window currently ~35–54 (53 and newer Dec 2026 claims unverified).
 
 L(n) for n≥4 is `floor(ln|G|/ln|S|)` from Hardwick's exact |G(n)|, lifted to community 35 on 4×4 and 52 on 5×5. L_fixed quotients even-n |G| by 24. Still counting lowers, not proven diameters. U(n) is the hard constructive guarantee. Ucas is the piece-budget family we drive the solver toward. New asymptotic explicit upper: 14.75 n² / lg n.
 
@@ -112,7 +112,7 @@ NativeSolver.setMitmBudget(4, 150000, 28)
 
 ---
 
-## Status (2027-01-01)
+## Status (2027-01-02)
 - [x] GodsAlgorithm + Kociemba IDA* (3×3)
 - [x] nxn reduction + parity for any n≥4
 - [x] ClusterScheduler + BatchGroups + BatchSolver
@@ -179,6 +179,7 @@ NativeSolver.setMitmBudget(4, 150000, 28)
 - [x] **2026-12-26 refreshed session logs in NEXT.md; reconfirmed asymptotic Θ(n²/log n) as practical God's algorithm for any size greater than 3 with explicit 14.75 n²/lg n upper; exact integer open for n≥4; 4x4 OBTM 54 verified (53 claim unverified); continued leftoverE→0 priority**
 - [x] **2026-12-31 refreshed session logs in NEXT.md and README; reconfirmed asymptotic Θ(n²/log n) as practical God's algorithm for any size greater than 3 with explicit 14.75 n²/lg n upper from arXiv:2611.11018v2; exact integer open for n≥4; 4x4 OBTM 54 verified (53 claim unverified); continued leftoverE→0 priority and slotnet porting readiness**
 - [x] **2027-01-01 refreshed session logs in NEXT.md and README; reconfirmed asymptotic Θ(n²/log n) as practical God's algorithm for any size greater than 3 with explicit 14.75 n²/lg n upper from arXiv:2611.11018v2; exact integer open for n≥4; 4x4 OBTM 54 verified (53 claim unverified); continued leftoverE→0 priority and slotnet/permnet porting readiness**
+- [x] **2027-01-02 refreshed session logs in NEXT.md, UNIVERSAL_NXN_ALGORITHM.md, ASYMPTOTIC_BOUNDS.md, GODS_NUMBER_NXN.md and README; noted recent Dec 2026 4x4 BTM lower ≥30 and upper reduction claims (unverified); reconfirmed asymptotic Θ(n²/log n) as practical God's algorithm for any size greater than 3 with explicit 14.75 n²/lg n upper from arXiv:2611.11018v2; exact integer open for n≥4; 4x4 OBTM 54 verified (53 and newer claims unverified); continued leftoverE→0 priority and slotnet/permnet porting readiness**
 - [ ] EdgePairing leftoverE=0 on random 4×4 (**priority gate** — harness re-measure after expanded commutators and prototype; session continues attack)
 - [ ] Perfect offline 3×3 pruning DBs
 - [ ] Production signed APK + verified native .so
@@ -189,8 +190,8 @@ NativeSolver.setMitmBudget(4, 150000, 28)
 
 ---
 
-## Next steps / approaches to try next time (2027-01-01)
+## Next steps / approaches to try next time (2027-01-02)
 
-Automation session 2027-01-01: Exact integer g(n) for n≥4 remains open and infeasible (proven only n=2,3). Asymptotic Θ(n² / log n) from Demaine et al. (arXiv:1106.5736) is the known growth rate and practical God's algorithm for any size greater than 3. Explicit practical upper **14.75 n² / lg n + o(...)** from arXiv:2611.11018v2 (factor ~1.15 of lower, linear time, O(√N lg N) space). Community 4×4 OBTM upper **54** verified via computer-assisted phase bounds (AnanasClassic Jul 2026); 53/BT51 claim (Jiwon Byun Nov 2026) still unverified. Baseline carry-forward: leftoverC=0 leftoverE=7-8 workSolved=no OBTM=144-256 (under Ucas=288). Priority: drive leftoverE→0 via enhanced static facelet-keyed setups / offline commutator tables to unlock measured OBTM collection vs 54 / Ucas. Do not invent closed integer. Universal constructive algorithm complete and always terminates for any n>3. Next: prototype slotnet-style stages for closer approach to 14.75 constant; explore multi-agent residual search for 4x4.
+Automation session 2027-01-02: Exact integer g(n) for n≥4 remains open and infeasible (proven only n=2,3). Asymptotic Θ(n² / log n) from Demaine et al. (arXiv:1106.5736) is the known growth rate and practical God's algorithm for any size greater than 3. Explicit practical upper **14.75 n² / lg n + o(...)** from arXiv:2611.11018v2 (factor ~1.15 of lower, linear time, O(√N lg N) space). Community 4×4 OBTM upper **54** verified via computer-assisted phase bounds (AnanasClassic Jul 2026); 53/BT51 claim (Jiwon Byun Nov 2026) and newer Dec 2026 BTM lower/upper claims still unverified. Baseline carry-forward: leftoverC=0 leftoverE=7-8 workSolved=no OBTM=144-256 (under Ucas=288). Priority: drive leftoverE→0 via enhanced static facelet-keyed setups / offline commutator tables to unlock measured OBTM collection vs 54 / Ucas. Do not invent closed integer. Universal constructive algorithm complete and always terminates for any n>3. Next: prototype slotnet-style stages for closer approach to 14.75 constant; explore multi-agent residual search for 4x4; monitor formal verification of new bounds.
 
 See full prioritized list in [docs/NEXT.md](docs/NEXT.md).
